@@ -725,6 +725,13 @@ Nothing registered is waiting to run. State on 17 Nov 2026 (items 1 to 5 as on 1
     MANIFEST_combined 10,906 entries on base a10reg) and C:\Backup_hv2bench\hv2bench_20261218_a10run (disk 2; 220 files;
     10,741 entries); read-back mismatches 0; sha256sum -c 0 failures on both. USB copy: by the user. These lines and
     the two backup RUNS.md rows postdate the copy.
+    (g) Follow-up for the professor (read-only, runs/20261218_163729_v16_a10_is_mgkg, hv2bench/scripts/a10_is_mgkg_v16.py):
+    docs/a10/A10_IS_mgkg.md = mean interval score / median width in mg/kg per method x cell x copy set (delivered,
+    held-out-soil, K-M), taken from the saved R1 table. The known-level rows (R3 part a, held-out-soil copies only) are
+    derived as saved ratio x label-only mean IS (exact algebra, since A10 saved only the ratios). Check 1: 72/72 ratios
+    agree at 2 dp (max 1.3e-15). Check 2: the reference / label-only ratio on delivered plots lies inside 0.56-0.79 for
+    all 4 cells at 2 dp; on the raw values Cu one-pixel 0.794 and Zn full-mask 0.558 lie just outside. The manuscript
+    with Table 6 is not in the repository. Not in the backups above.
 
 ## 7. Where things live
 
