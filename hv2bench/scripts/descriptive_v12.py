@@ -278,7 +278,7 @@ def stage_shift(an):
     cols = [("I_S2", "-", "I_S2"), ("sigma_hat", "Cu", "σ̂ Cu (log scale units)"), ("sigma_hat", "Zn", "σ̂ Zn (log scale units)")]
     style = {"Training, as observed": ("#1a1a19", "-", 1.5), "Test, as observed": (SERIES[0], "--", 1.5),
              "marmit": (SERIES[1], "-", 0.9), "km": (SERIES[2], "-.", 0.9), "lobell": (SERIES[4], ":", 1.2)}
-    label = {"marmit": "MARMIT copies", "km": "K-M copies", "lobell": "Lobell transfer copies"}
+    label = {"marmit": "MARMIT copies", "km": "K-M copies", "lobell": "laboratory transfer copies"}   # 19 Dec 2026: was "Lobell transfer copies"
     fig, axes = plt.subplots(2, 3, figsize=(7.16, 4.2), sharey=True)
     for i, grp in enumerate(GROUPS):
         for j, (qn, t, xl) in enumerate(cols):

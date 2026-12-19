@@ -520,7 +520,7 @@ def captions_build(K: Checks):
         text=("(a)–(c) PRISMA reflectance of one full-mask training plot as observed (dashed) and its wet copies (light to "
               "dark = drier to wetter); only the 180 bands used by model B are drawn. (a) MARMIT levels m1–m7 (the legend "
               "names m1 and m7; the unlabelled curves between them are m2–m6); (b) Kubelka–Munk levels k1–k4 (unlabelled "
-              "curves: k2–k3); (c) Lobell transfer copies at 5, 9, 16 and 23 vol% for soil 3 (Ustic Mollisol). Panel (c) "
+              "curves: k2–k3); (c) laboratory transfer copies at 5, 9, 16 and 23 vol% for soil 3 (Ustic Mollisol). Panel (c) "
               "shows copies derived from the plot's spectrum with the fitted transfer factors, not the measured Lobell "
               "spectra. The plot (index 1141) was chosen by a fixed rule: the full-mask plot whose mean as-observed "
               "reflectance is closest to the median of the 1,502 full-mask plots. Soil 3 was chosen by a fixed rule: the "
@@ -1031,7 +1031,7 @@ def build_t2(K: Checks):
     K.text(w, "over-covered definition", MT2_MD, "fold 97.5% plot-bootstrap lower bound > 0.95")
     K.text(w, "width and IS ratio = median over the 4 held-out-soil folds", MT2_MD, "median over the 4 held-out-soil folds")
     t.notes = [
-        "As obs. = unwetted test plots. Held-out soil = Lobell-transfer copies of the left-out laboratory soil (5, 9, 16 and "
+        "As obs. = unwetted test plots. Held-out soil = laboratory-transfer copies of the left-out laboratory soil (5, 9, 16 and "
         "23 vol%), range over the 4 leave-one-soil-out folds. K-M = Kubelka–Munk copies k1–k4, range over the 4 calibration "
         "sets. One value is given where the calibration set does not depend on the held-out soil (plain CV+, reference, "
         "M1, I_P); for M1, A7a and A7b the as-observed entry is the range over their 4 calibration sets. Coverage = share "
@@ -1074,7 +1074,7 @@ def build_t5(K: Checks):
                     float(R.frac_inside_real_1_99.iloc[ic]) == float(R.frac_inside_real_1_99.iloc[iz]), f"{fc} / {fz}")
             cells.append(fc)
             t.row(cells)
-    t.group("Lobell transfer (4 soils)")
+    t.group("laboratory transfer (4 soils)")   # 19 Dec 2026: was "Lobell transfer"
     for L_ in FF.LEVELS:
         cells = [f"{L_} vol%"]
         for el in EL:
@@ -1105,10 +1105,10 @@ def build_t5(K: Checks):
     K.claim(w, "54 one-pixel rows, 54 full-mask rows", len(one_px) == 54 and len(full) == 54, f"{len(one_px)}, {len(full)}")
     t.notes = [
         f"MARMIT m1–m7 and Kubelka–Munk k1–k4: coverage with Clopper–Pearson 95% interval (mean of the per-repeat bounds "
-        f"over {rep} repeats; n = {nmin} plots per repeat); bold: interval entirely below 0.90. Lobell: transfer copies "
+        f"over {rep} repeats; n = {nmin} plots per repeat); bold: interval entirely below 0.90. Laboratory transfer: copies "
         "for each of the 4 laboratory soils at the stated moisture; range (min–max) over the 4 soils and, in brackets, the "
         "number of soils whose interval lies entirely below 0.90. Inside = share of copies whose I_S2 lies inside the 1–99% "
-        "range of the real plots (the same copies for Cu and Zn; Lobell: range over the 4 soils). One-pixel coverage is "
+        "range of the real plots (the same copies for Cu and Zn; laboratory transfer: range over the 4 soils). One-pixel coverage is "
         f"{p_lo}–{p_hi} at every level (Table S-ref). Post hoc, descriptive."]
     return t
 
@@ -1119,7 +1119,7 @@ def build_sref(K: Checks):
     t = Table("S-ref", "Table S-ref: reference coverage by moisture level, both S2 groups",
               "TABLE S-ref. Coverage of σ̂-scaled CV+ (reference) 90% intervals by moisture model, level, S2 group and "
               "element", ["Copies", "Level", "S2 group", "Element", "n", "Coverage [95% CI]", "Median width\\\\(mg/kg)",
-                          "Median σ̂", "Inside (%)"], 7.16, ["l", "l", "l", "l", "r", "c", "r", "r", "r"], tabcolsep=4.0,
+                          "Median σ̂", "Inside (%)"], 7.16, ["l", "l", "l", "l", "r", "c", "r", "r", "r"], tabcolsep=3.5,   # 19 Dec 2026: was 4.0 (3.9 pt overfull)
               longtable=True)
     CT = {"marmit": "MARMIT", "km": "Kubelka–Munk", "lobell": "laboratory transfer"}   # 19 Dec 2026: was "Lobell transfer"
     for i in range(len(R)):

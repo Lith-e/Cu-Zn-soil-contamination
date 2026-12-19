@@ -358,7 +358,7 @@ def stage_flags(an, args):
     FF.to_csv(an / "fig_flag_rate_reference_lines.csv", index=False)
     plt = mpl()
     style = {"marmit": (SERIES[1], MARKERS[0], "MARMIT (m1-m7)"), "km": (SERIES[2], MARKERS[1], "K-M (k1-k4)"),
-             "lobell_pooled_soils": (SERIES[4], MARKERS[2], "Lobell transfer (5, 9, 16, 23 vol%; 4 soils pooled)")}
+             "lobell_pooled_soils": (SERIES[4], MARKERS[2], "laboratory transfer (5, 9, 16, 23 vol%; 4 soils pooled)")}   # 19 Dec 2026: was "Lobell transfer ..."
     fig, axes = plt.subplots(2, 2, figsize=(7.16, 4.6), sharex=True, sharey=True)
     for i, t in enumerate(EL):
         for j, grp in enumerate(GROUPS):

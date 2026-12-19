@@ -752,6 +752,19 @@ Nothing registered is waiting to run. State on 17 Nov 2026 (items 1 to 5 as on 1
     copied by hand to docs/paper_report/tables/. Still "Lobell transfer": the legends of Fig. S2 and Fig. S3 (figure
     PDFs; they need a figure rerun) and close_v14.py's T-II, T-V and Fig. 1 texts (main-text tables, not rebuilt).
     S4 now overflows by 3.9 pt (longer label). Build: 2 passes, 15 pages.
+    Second follow-up: the Fig. S2 and Fig. S3 legends now read "laboratory transfer".
+    - Fig. S3 was redrawn from its saved plot data by hv2bench/scripts/replot_flag_fig_v16.py (the flags_v13 plot block
+      copied verbatim) into results/v0.13/flags/20261123_101123_relabel_v16.
+    - Fig. S2 was redrawn by descriptive_v12 stage shift (no fit or prediction) into results/v0.12/shift/20261219_170635.
+      All its CSVs and report.md are byte-identical to 20261121_141427. The stage rewrites results/v0.12/shift/
+      run_summary.txt; that file was restored from backup.
+    - In both figures every differing pixel lies in the legend band.
+    - close_v14.py now writes "laboratory transfer" in Table II's note, Table V's group heading and notes, and the
+      Fig. 2 (M-F2) caption. The Fig. 1 caption never had it; the earlier "Fig. 1" note was wrong. These were rebuilt
+      with --dry-run only and not copied anywhere (results/v0.14/close/20261219_170831).
+    - S-ref tabcolsep is now 3.5 pt (was 4.0), and the rebuilt S-ref was copied to docs.
+    - The Table S1 ridge row now says leave-one-out CV, not grouped.
+    - Build: 2 passes, no overfull box, 15 pages.
 
 ## 7. Where things live
 
