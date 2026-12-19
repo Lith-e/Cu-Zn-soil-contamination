@@ -1,0 +1,34 @@
+% Table S2 (file name kept from when it was S1): pre-registration tags. Needs \usepackage{booktabs}.
+% Source: `git tag -l "prereg*"` (commit = the commit each tag points to; date/time = that commit's
+% committer date, UTC+8). Scope lines and Fig. 1 steps as given by the user (15 Dec 2026).
+% No tag prereg-v1-a8 exists (A8 is not registered).
+% The caption text omits the "Table S2." prefix: LaTeX adds it (supplement.tex sets \thetable to S<n> and
+% the caption label separator to a period).
+\begin{table}[!ht]
+\caption{Pre-registration record: tag, commit, date (UTC+8) and scope of each registered analysis. Lightweight tags are marked.}
+\label{tab:S-prereg}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllcp{7.2cm}}
+\toprule
+Tag & Commit & Date/time (UTC+8) & \begin{tabular}[b]{@{}c@{}}Fig.~1 \\ step\end{tabular} & Scope \\
+\midrule
+\texttt{prereg-v1} & \texttt{aeca577} & 2026-11-04 15:04:54 & 1 & Benchmark protocol and conformal interval methods \\
+\texttt{prereg-v1-a1} & \texttt{f41e4f6} & 2026-11-07 15:39:20 & 2 & Physical proxies and moisture simulation \\
+\texttt{prereg-v1-a2} & \texttt{e82204b} & 2026-11-10 16:12:13 & 3 & MARMIT training augmentation (pilot) \\
+\texttt{prereg-v1-a3} & \texttt{37191c1} & 2026-11-12 10:17:51 & 4 & Analysis model; coverage under moisture; moisture index; laboratory transfer; sampling curve \\
+\texttt{prereg-v1-a3-elob}$^{\dagger}$ & \texttt{50bd0c6} & 2026-11-13 10:18:06 & 5 & Cell layout for the laboratory-transfer calibration test \\
+\texttt{prereg-v1-a4}$^{\dagger}$ & \texttt{29d62e2} & 2026-11-13 11:46:41 & 5 & Shapley attribution of the moisture effect (exploratory) \\
+\texttt{prereg-v1-a5} & \texttt{58c33e1} & 2026-11-16 10:59:05 & 6 & Moisture-robust features (drop SWIR-1, block PCA) \\
+\texttt{prereg-v1-a6} & \texttt{f908374} & 2026-11-16 16:29:04 & 6 & Within-plot Sentinel-2 information \\
+\texttt{prereg-v1-a7} & \texttt{1070bbb} & 2026-11-18 11:39:26 & 7 & Moisture-aware calibration (A7a, A7b) \\
+\texttt{prereg-v1-a9} & \texttt{770d0fb} & 2026-12-07 14:15:59 & 8 & Replication on 28 laboratory soils (Hick et al.) \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{\linewidth}\footnotesize
+$^{\dagger}$Lightweight tag (no tag object); all other tags are annotated. Commit = the commit the tag points to; date/time = that commit's date. No amendment A8 was registered.
+\end{minipage}
+\end{table}

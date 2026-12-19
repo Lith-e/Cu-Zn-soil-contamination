@@ -1,0 +1,53 @@
+% Table S1: benchmark configurations (Phase-0 final, runs/20261031_150634_phase0_final). Needs booktabs, longtable, lscape, array.
+% Every value is read from the code of hv2bench v0.3.0 (git b45bc5d, "hv2bench v0.3.0 baseline snapshot"; the classical
+% code is unchanged from v0.2.0, FIXES.md v0.3.0 V1-V2, T1-T4) and from the run configs listed in
+% scripts/phase0_final_config.json:
+%   models   hv2bench/hv2bench/models_classical.py (SPECS l.114-160; HypeSpectral l.203-268; HypeSpectralInFold l.274-343)
+%            hv2bench/hv2bench/models_deep.py (backbones l.120-247; Net l.253-288; TUNE_SPACE l.305-307; TorchModel l.324-474)
+%   inputs   hv2bench/hv2bench/data.py (_plot_features l.28-41; PRISMA_DROP_AUDIT l.23; PRISMA_DROP_WINNER l.25);
+%            hv2bench/hv2bench/features.py (matrix l.25-29)
+%   runs     results/config.json of 20261029_194006_hv2v2_B1_tuned (et rf hgb xgb lgbm svr, --tune 20),
+%            20261031_093912_hv2v3_T12_deep_tuned (rnn sformer cnn1d edl, --tune 12), 20261030_175217_hv2v3_T_mamba_tuned
+%            (s2mamba gmamba, --tune 12), 20261029_115244_hv2v2_B4_linear_clipped (ridge plsr, --tune 0),
+%            20261029_120422_hv2v2_B2_hs_infold; all prisma_policy "masked", epochs 300, patience 30, inputs prisma+s2.
+%   578      subset_sizes.vis_V0 in each run config; = plots with nsoil_prisma == 0 in data/features/hv2bench/train_features.npz.
+%   params   counted by instantiating Net(arch, L=200, aux=12, 6 tasks) from b45bc5d for each width in TUNE_SPACE (no training).
+% scipy notation in SPECS: uniform(a, s) = [a, a+s]; randint(a, b) = a..b-1; loguniform(a, b) = log-uniform on [a, b].
+\begin{landscape}
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{7.5cm}@{}}
+\caption{Benchmark configurations: inputs, model size, training schedule and random-search space. PRISMA input: patch mean for Hype-Spectral and the analysis model; for the other 14 configurations the mean of the PRISMA soil pixels, or of the whole patch for the 578 training plots without one. S2 input: mean of the soil pixels for all configurations.}\label{tab:S-models}\\
+\toprule
+Configuration & Inputs & Model size & Training schedule & Random-search space \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textit{Table \thetable{} (continued)}} \\
+\toprule
+Configuration & Inputs & Model size & Training schedule & Random-search space \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+ExtraTrees & PRISMA soil-pixel mean, 200 bands$^{a}$; S2, 12 bands; 212 features & 1,000 trees, no bootstrap; one model per element & -- & 20 draws$^{c}$: max\_features $U[0.3, 1.0]$; min\_samples\_leaf $\{1,\dots,5\}$; max\_depth $\{$None, 25, 30$\}$ \\
+XGBoost & as ExtraTrees & 800 trees, subsample 0.8; one model per element & -- & 20 draws$^{c}$: max\_depth $\{3,\dots,8\}$; learning rate log-$U[0.01, 0.2]$; colsample\_bytree $U[0.2, 0.9]$; min\_child\_weight log-$U[0.5, 20]$ \\
+LightGBM & as ExtraTrees & 800 trees, subsample 0.8 (every iteration); one model per element & -- & 20 draws$^{c}$: num\_leaves $\{7,\dots,62\}$; learning rate log-$U[0.01, 0.2]$; colsample\_bytree $U[0.2, 0.9]$; min\_child\_samples $\{5,\dots,59\}$ \\
+Random forest & as ExtraTrees & 500 trees (bootstrap); one model per element & -- & 20 draws$^{c}$: max\_features $U[0.1, 0.9]$; min\_samples\_leaf $\{1,\dots,7\}$; max\_depth $\{$None, 15, 25$\}$ \\
+SVR & as ExtraTrees, standardised & RBF kernel; one model per element & -- & 20 draws$^{c}$: $C$ log-$U[0.1, 300]$; $\gamma$ log-$U[10^{-2}/p, 10/p]$ with $p = 212$ features; $\epsilon$ $U[0.01, 0.41]$ \\
+Histogram gradient boosting & as ExtraTrees & at most 600 iterations, internal early stopping (15\% validation, 30 rounds); one model per element & -- & 20 draws$^{c}$: learning rate log-$U[0.01, 0.2]$; max\_leaf\_nodes $\{7,\dots,62\}$; min\_samples\_leaf $\{5,\dots,59\}$; l2\_regularization log-$U[10^{-3}, 10]$ \\
+Grouped Mamba & PRISMA soil-pixel mean as a 200-band sequence$^{a}$; S2, 12 bands, as an auxiliary vector$^{b}$ & 3-band group tokens; 4 band groups; one intra-group and one inter-group bidirectional Mamba block (state 16, expand 2, conv 4); head $2d \to 128 \to 6$; 60,838--325,286 parameters ($d = 32$--96) & AdamW, $\le$ 300 epochs, early stopping$^{d}$ & 12 draws$^{e}$ \\
+BiGRU & as Grouped Mamba & band embedding $1 \to d$; 2-layer bidirectional GRU (hidden $d$); mean and max pooling; head $4d \to 128 \to 6$; 53,350--333,542 parameters & as Grouped Mamba & 12 draws$^{e}$ (dropout also in the GRU) \\
+EDL & as Grouped Mamba & convolutional stem (kernel 5, $d$ channels); local, dilated (dilation 4) and 4-head self-attention branches with learned gates; head $d \to 128 \to 6 \times 4$ (normal-inverse-gamma parameters); 22,811--114,395 parameters & as Grouped Mamba; loss: evidential NLL, $\lambda = 0.01$ & 12 draws$^{e}$ \\
+SpectralFormer & as Grouped Mamba & 3-band group tokens and a class token; 4 Transformer encoder layers (4 heads, feed-forward $2d$, pre-norm); head $d \to 128 \to 6$; 50,310--336,710 parameters & as Grouped Mamba & 12 draws$^{e}$ (dropout also in the encoder) \\
+S2Mamba & as Grouped Mamba & 3-band group tokens; 2 bidirectional Mamba blocks (state 16, expand 2, conv 4); mean pooling; head $d \to 128 \to 6$; 56,678--312,806 parameters & as Grouped Mamba & 12 draws$^{e}$ \\
+1-D CNN & as Grouped Mamba & 3 convolution layers (32, 64, $d$ channels; kernel 7; batch norm, ReLU, max-pool 2); per-element ECA attention and heads $d{+}32 \to 64 \to 1$; 55,064--108,504 parameters & as Grouped Mamba & 12 draws$^{e}$ \\
+Ridge & as ExtraTrees, standardised & linear; one model for all six elements & -- & none; penalty $\alpha$ chosen in fold from 33 log-spaced values $10^{-4}$--$10^{4}$ by efficient leave-one-out (RidgeCV) \\
+PLSR & as ExtraTrees, standardised & one model for all six elements & -- & none; number of components chosen in fold from $\{2, 4, 6, 8, 10, 12, 15, 20, 25, 30, 40\}$ by inner grouped 3-fold CV \\
+Hype-Spectral (in-fold) & PRISMA patch mean: 20 principal components (186 bands after the winner's water-band filter; all 230 for B and Mn) and 7 raw bands chosen in fold by $|r|$ plus band 191; S2 soil-pixel mean, standardised, 12 principal components; 39--40 features, reduced by RFE to $k$ & one ExtraTrees per element, 5,000 trees, no bootstrap; RFE with 1,000-tree ExtraTrees (max\_features 0.8) & -- & none; chosen in fold by inner grouped 3-fold CV: $k \in \{24, 28, 32, 36\}$ (300-tree ExtraTrees); grid max\_depth $\{$None, 25, 30$\}$ $\times$ min\_samples\_leaf $\{1, 2, 4\}$ $\times$ max\_features $\{0.6, 0.75, \text{None}\}$ (27 combinations, 500 trees) \\
+\end{longtable}
+\par\smallskip\noindent $^{a}$ 230 PRISMA bands minus 30 with near-zero median reflectance (indices 99--107, 142--158, 226--229). If no pixel of a plot is soil, the patch mean is used. $^{b}$ S2 branch: linear $12 \to 32$ with GELU, concatenated with the spectral features before the head. Inputs are z-scored per band on the training fold. $^{c}$ Scikit-learn RandomizedSearchCV, one search per element, inner grouped 3-fold CV on the training fold, scored by MSE. Tree models fit raw element values. SVR, ridge, PLSR and the deep models fit log(Cu, Zn, Fe, S) and z-scored targets. All except Hype-Spectral clip predictions to the training-fold range. $^{d}$ Patience 30 epochs on a grouped 10\% split of the training fold; learning rate halved after 10 epochs without improvement; gradient norm clipped at 5; loss: MSE on the transformed targets of all six elements. $^{e}$ Per outer fold: learning rate log-$U[3 \cdot 10^{-4}, 3 \cdot 10^{-3}]$, weight decay log-$U[10^{-5}, 10^{-3}]$, head dropout $\{0, 0.1, 0.2, 0.3\}$, batch size $\{32, 64, 128\}$, hidden size $d \in \{32, 48, 64, 96\}$. Each draw is trained on 85\% of the training-fold groups with early stopping on the other 15\%; the draw with the lowest validation MSE is refitted on the whole training fold. Parameter counts are for $d = 32$ to 96.
+\endgroup
+\end{landscape}
