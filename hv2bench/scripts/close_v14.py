@@ -1121,7 +1121,7 @@ def build_sref(K: Checks):
               "element", ["Copies", "Level", "S2 group", "Element", "n", "Coverage [95% CI]", "Median width\\\\(mg/kg)",
                           "Median σ̂", "Inside (%)"], 7.16, ["l", "l", "l", "l", "r", "c", "r", "r", "r"], tabcolsep=4.0,
               longtable=True)
-    CT = {"marmit": "MARMIT", "km": "Kubelka–Munk", "lobell": "Lobell transfer"}
+    CT = {"marmit": "MARMIT", "km": "Kubelka–Munk", "lobell": "laboratory transfer"}   # 19 Dec 2026: was "Lobell transfer"
     for i in range(len(R)):
         r = R.iloc[i]
         s = ci(K, w, f"row {i}", REFLEV, i)
