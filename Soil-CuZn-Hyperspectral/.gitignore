@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+
+# Editors, assistants, operating systems
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Data: licensed, never committed
+data/
+
+# Experiment outputs: one folder per run, logged in runs/RUNS.md
+runs/*
+!runs/RUNS.md
+results/
+
+# Caches and working notes
+reports/lit_cache/
+reports/web_cache/
+notes/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Large binaries
+*.pdf
+*.pptx
+*.docx
+*.xlsx
+*.npz
+*.npy
+*.parquet
+*.joblib
+*.pt
+*.zip
+*.tar.gz
